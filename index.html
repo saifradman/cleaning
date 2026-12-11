@@ -587,7 +587,7 @@
     }
 
     /* =========================================================================
-       7. 2-MONTH (8-WEEK) MASTER ROTATION TABLE
+       7. 3-MONTH (12-WEEK) MASTER ROTATION TABLE
        ========================================================================= */
     .table-box {
       background: var(--card);
@@ -762,7 +762,7 @@
     <section class="calendar-box">
       <div class="cal-top">
         <div>
-          <div class="week-badge" id="week-badge">WEEK 3 OF 8 (CYCLE 1)</div>
+          <div class="week-badge" id="week-badge">WEEK 3 OF 12 (CYCLE 1)</div>
           <div class="date-range" id="week-dates">Sun, Nov 1 – Sat, Nov 7, 2026</div>
         </div>
         <div class="countdown-box">
@@ -794,10 +794,10 @@
     <!-- 4 ROOMMATE CARDS -->
     <section class="cards-grid" id="cards-grid"></section>
 
-    <!-- 2-MONTH (8-WEEK) MASTER ROTATION TABLE WITH VERIFICATION -->
+    <!-- 3-MONTH (12-WEEK) MASTER ROTATION TABLE WITH VERIFICATION -->
     <section class="table-box">
       <div class="table-header">
-        <div class="table-title" id="table-title">2-Month (8-Week) Automatic Rotation Schedule</div>
+        <div class="table-title" id="table-title">3-Month (12-Week) Automatic Rotation Schedule</div>
         <div style="font-size: 11px; color: var(--muted);" id="table-hint">Automatically switches every Sunday at 12:00 AM</div>
       </div>
       <table>
@@ -893,13 +893,13 @@
     }
 
     // =========================================================================
-    // 3. 8-WEEK (2-MONTH) ROTATION DATA & ANCHOR MATH
+    // 3. 12-WEEK (3-MONTH) ROTATION DATA & ANCHOR MATH
     // =========================================================================
     const ROTATION = [
-      { Saif: 'Bath',    Wesdom: 'Floor',   Mohammed: 'Off',     Saber: 'Kitchen' }, // W1 (Oct 18) & W5 (Nov 15)
-      { Saif: 'Off',     Wesdom: 'Kitchen', Mohammed: 'Bath',    Saber: 'Floor'   }, // W2 (Oct 25) & W6 (Nov 22)
-      { Saif: 'Kitchen', Wesdom: 'Off',     Mohammed: 'Floor',   Saber: 'Bath'    }, // W3 (Nov 1)  & W7 (Nov 29)
-      { Saif: 'Floor',   Wesdom: 'Bath',    Mohammed: 'Kitchen', Saber: 'Off'     }  // W4 (Nov 8)  & W8 (Dec 6)
+      { Saif: 'Bath',    Wesdom: 'Floor',   Mohammed: 'Off',     Saber: 'Kitchen' }, // W1, W5, W9
+      { Saif: 'Off',     Wesdom: 'Kitchen', Mohammed: 'Bath',    Saber: 'Floor'   }, // W2, W6, W10
+      { Saif: 'Kitchen', Wesdom: 'Off',     Mohammed: 'Floor',   Saber: 'Bath'    }, // W3, W7, W11
+      { Saif: 'Floor',   Wesdom: 'Bath',    Mohammed: 'Kitchen', Saber: 'Off'     }  // W4, W8, W12
     ];
     const ROOMMATES = ['Saif', 'Wesdom', 'Mohammed', 'Saber'];
 
@@ -1028,18 +1028,19 @@
         restRevokedNote: '🚨 Rest Week Paused — Must settle missed duty from last week!',
         progressTitle: 'Weekly Chore Progress',
         nextRotateLabel: (nextW, nextDate) => `Next Sunday (W${nextW} — ${nextDate}) Auto-Switch:`,
-        tableTitle: '2-Month (8-Week) Automatic Rotation Schedule',
+        tableTitle: '3-Month (12-Week) Automatic Rotation Schedule',
         tableHint: 'Automatically switches every Sunday at 12:00 AM',
         thWeek: 'Week & Sunday Date',
         thVerif: 'Verification',
         cycle1Header: 'Cycle 1 — Month 1 (Weeks 1 to 4)',
         cycle2Header: 'Cycle 2 — Month 2 (Weeks 5 to 8)',
+        cycle3Header: 'Cycle 3 — Month 3 (Weeks 9 to 12)',
         verifCompleted: '✓ Completed',
         verifPending: '[   ] Done',
         verifMissedPrefix: '✗ Missed: ',
         activeBadge: 'ACTIVE NOW',
         nextBadge: 'NEXT WEEK',
-        equityHTML: '<strong>Workload Equity Guarantee:</strong> Over these 8 weeks, every resident completes exactly 2 Bathroom decontaminations, 2 Kitchen duties, 2 Floor cleanings, and enjoys exactly 2 full OFF-DUTY rest weeks with zero labor obligations.',
+        equityHTML: '<strong>Workload Equity Guarantee:</strong> Over these 12 weeks, every resident completes exactly 3 Bathroom decontaminations, 3 Kitchen duties, 3 Floor cleanings, and enjoys exactly 3 full OFF-DUTY rest weeks with zero labor obligations.',
         simLabel: '🧪 Test how the calendar changes (Leave someone unchecked in W3, then click Next Sun W4 to see the red Missed Duty flag!):',
         simBtns: {
           LIVE: '📡 Today (Sun 1/11 — W3)',
@@ -1049,7 +1050,7 @@
           W4: '⏭️ Next Sun (8/11 — W4)',
           W5: '⏭️ Sun 15/11 (W5)'
         },
-        weekBadge: (w, c) => `WEEK ${w} OF 8 (CYCLE ${c} — MONTH ${c})`,
+        weekBadge: (w, c) => `WEEK ${w} OF 12 (CYCLE ${c} — MONTH ${c})`,
         doneCounter: (d, pct) => `${d} / 3 Completed (${pct}%)`,
         dayTags: { sun: 'CLEAN', grace: 'GRACE', rest: '—' },
         dayMessages: {
@@ -1129,18 +1130,19 @@
         restRevokedNote: '🚨 أسبوع الراحة موقوف — عليك إنهاء مهمتك المتأخرة من الأسبوع الماضي أولاً!',
         progressTitle: 'نسبة إنجاز مهام الأسبوع',
         nextRotateLabel: (nextW, nextDate) => `التبديل التلقائي القادم (الأسبوع ${nextW} — ${nextDate}):`,
-        tableTitle: 'جدول المناوبة التلقائي لمدة شهرين (8 أسابيع)',
+        tableTitle: 'جدول المناوبة التلقائي لمدة 3 أشهر (12 أسبوعاً)',
         tableHint: 'يتغير الجدول تلقائياً كل يوم أحد الساعة 12:00 صباحاً',
         thWeek: 'الأسبوع وتاريخ الأحد',
         thVerif: 'حالة الإنجاز',
         cycle1Header: 'الدورة 1 — الشهر الأول (الأسابيع 1 إلى 4)',
         cycle2Header: 'الدورة 2 — الشهر الثاني (الأسابيع 5 إلى 8)',
+        cycle3Header: 'الدورة 3 — الشهر الثالث (الأسابيع 9 إلى 12)',
         verifCompleted: '✓ مكتمل',
         verifPending: '[   ] تم',
         verifMissedPrefix: '✗ لم ينفذ: ',
         activeBadge: 'الحالي الآن',
         nextBadge: 'الأسبوع القادم',
-        equityHTML: '<strong>ضمان عدالة توزيع المهام:</strong> خلال هذه الـ 8 أسابيع، ينجز كل شخص بالضبط مرتين حمام، ومرتين مطبخ، ومرتين أرضية، ويحصل على أسبوعين راحة كاملة (OFF-DUTY) بدون أي مهام.',
+        equityHTML: '<strong>ضمان عدالة توزيع المهام:</strong> خلال هذه الـ 12 أسبوعاً، ينجز كل شخص بالضبط 3 مرات حمام، و3 مرات مطبخ، و3 مرات أرضية، ويحصل على 3 أسابيع راحة كاملة (OFF-DUTY) بدون أي مهام.',
         simLabel: '🧪 جرب النظام (اترك شخصاً بدون علامة صح في الأسبوع 3 ثم اضغط الأحد القادم 8/11 لترى كيف يُسجل التقصير على اسمه باللون الأحمر!):',
         simBtns: {
           LIVE: '📡 اليوم (الأحد 1/11 — أسبوع 3)',
@@ -1150,7 +1152,7 @@
           W4: '⏭️ الأحد القادم (8/11 — أسبوع 4)',
           W5: '⏭️ الأحد 15/11 (أسبوع 5)'
         },
-        weekBadge: (w, c) => `الأسبوع ${w} من 8 (الدورة ${c} — الشهر ${c})`,
+        weekBadge: (w, c) => `الأسبوع ${w} من 12 (الدورة ${c} — الشهر ${c})`,
         doneCounter: (d, pct) => `${d} / 3 مكتمل (${pct}%)`,
         dayTags: { sun: 'تنظيف', grace: 'مهلة', rest: '—' },
         dayMessages: {
@@ -1232,7 +1234,7 @@
       const weeksElapsed = Math.floor(daysSinceAnchor / 7);
 
       const rotationIndex = weeksElapsed % 4;
-      const eightWeekIndex = weeksElapsed % 8;
+      const twelveWeekIndex = weeksElapsed % 12;
 
       const weekStartSunday = addDaysLocal(weeksElapsed * 7, 0);
       const weekEndSaturday = addDaysLocal(weeksElapsed * 7 + 6, 0);
@@ -1244,7 +1246,7 @@
         dayOfWeek: now.getDay(),
         weeksElapsed,
         rotationIndex,
-        eightWeekIndex,
+        twelveWeekIndex,
         weekStartSunday,
         weekEndSaturday,
         nextSunday,
@@ -1273,14 +1275,14 @@
 
     function getMissedDuties(currentWeeksElapsed, locale, t) {
       const missedList = [];
-      const startScan = Math.max(0, currentWeeksElapsed - 7);
+      const startScan = Math.max(0, currentWeeksElapsed - 11);
       for (let w = startScan; w < currentWeeksElapsed; w++) {
         const wSun = addDaysLocal(w * 7, 0);
         const wKey = toDateKey(wSun);
         const rotIdx = w % 4;
         const assign = ROTATION[rotIdx];
         const recs = getWeekRecord(wKey);
-        const wNum = (w % 8) + 1;
+        const wNum = (w % 12) + 1;
         const dateStr = wSun.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 
         ROOMMATES.forEach(person => {
@@ -1491,15 +1493,15 @@
       });
 
       // 3. Active Week Badge & Dates
-      const activeWeekNum = cal.eightWeekIndex + 1;
-      const activeCycleNum = cal.eightWeekIndex < 4 ? 1 : 2;
+      const activeWeekNum = cal.twelveWeekIndex + 1;
+      const activeCycleNum = Math.floor(cal.twelveWeekIndex / 4) + 1;
       document.getElementById('week-badge').textContent = t.weekBadge(activeWeekNum, activeCycleNum);
 
       const startStr = cal.weekStartSunday.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
       const endStr = cal.weekEndSaturday.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
       document.getElementById('week-dates').textContent = `${startStr} – ${endStr}`;
 
-      const nextWeekNum = ((cal.eightWeekIndex + 1) % 8) + 1;
+      const nextWeekNum = ((cal.twelveWeekIndex + 1) % 12) + 1;
       const nextSunStr = cal.nextSunday.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       document.getElementById('next-rotate-label').textContent = t.nextRotateLabel(nextWeekNum, nextSunStr);
 
@@ -1709,21 +1711,22 @@
         if (th) th.className = (state.me === p) ? 'highlight-col' : '';
       });
 
-      // 6. Render 2-Month (8-Week) Table
+      // 6. Render 3-Month (12-Week) Table
       const tbody = document.getElementById('schedule-tbody');
       tbody.innerHTML = '';
-      const eightWeekBlockStart = Math.floor(cal.weeksElapsed / 8) * 8;
-      const nextEightIdx = (cal.eightWeekIndex + 1) % 8;
+      const twelveWeekBlockStart = Math.floor(cal.weeksElapsed / 12) * 12;
+      const nextTwelveIdx = (cal.twelveWeekIndex + 1) % 12;
 
-      for (let idx = 0; idx < 8; idx++) {
-        if (idx === 0 || idx === 4) {
+      for (let idx = 0; idx < 12; idx++) {
+        if (idx === 0 || idx === 4 || idx === 8) {
           const headerTr = document.createElement('tr');
           headerTr.className = 'cycle-row';
-          headerTr.innerHTML = `<td colspan="6">${idx === 0 ? t.cycle1Header : t.cycle2Header}</td>`;
+          const headerText = idx === 0 ? t.cycle1Header : (idx === 4 ? t.cycle2Header : t.cycle3Header);
+          headerTr.innerHTML = `<td colspan="6">${headerText}</td>`;
           tbody.appendChild(headerTr);
         }
 
-        const absWeek = eightWeekBlockStart + idx;
+        const absWeek = twelveWeekBlockStart + idx;
         const rotIdx = idx % 4;
         const row = ROTATION[rotIdx];
         const rowSunday = addDaysLocal(absWeek * 7, 0);
@@ -1732,8 +1735,8 @@
         const sunDateStr = rowSunday.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
 
         const isPast = absWeek < cal.weeksElapsed;
-        const isCurrent = idx === cal.eightWeekIndex;
-        const isNext = idx === nextEightIdx;
+        const isCurrent = idx === cal.twelveWeekIndex;
+        const isNext = idx === nextTwelveIdx;
 
         const missedNames = ROOMMATES.filter(p => row[p] !== 'Off' && (!rowRecs[p] || !rowRecs[p].done));
         const isAllDone = missedNames.length === 0;
@@ -1802,8 +1805,8 @@
       const cal = getCalendarData();
       const row = ROTATION[cal.rotationIndex];
       const recs = getWeekRecord(cal.weekKey);
-      const activeWeekNum = cal.eightWeekIndex + 1;
-      const activeCycleNum = cal.eightWeekIndex < 4 ? 1 : 2;
+      const activeWeekNum = cal.twelveWeekIndex + 1;
+      const activeCycleNum = Math.floor(cal.twelveWeekIndex / 4) + 1;
 
       const lines = [`🧼 *${t.appTitle} — ${t.weekBadge(activeWeekNum, activeCycleNum)}*`];
       ROOMMATES.forEach(p => {
