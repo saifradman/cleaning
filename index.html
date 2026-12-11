@@ -27,12 +27,14 @@
       --accent: #CCFF00;
       --accent-fg: #090A0F;
       --accent-soft: rgba(204, 255, 0, 0.12);
+      --accent-soft-solid: #28301B;
       --accent-border: rgba(204, 255, 0, 0.38);
       --amber: #FFB800;
       --amber-soft: rgba(255, 184, 0, 0.12);
       --amber-border: rgba(255, 184, 0, 0.4);
       --red: #FF3355;
       --red-soft: rgba(255, 51, 85, 0.14);
+      --red-soft-solid: #241925;
       --red-border: rgba(255, 51, 85, 0.5);
       --cycle-bg: #1B1F2D;
       --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
@@ -55,12 +57,14 @@
       --accent: #16A34A;
       --accent-fg: #FFFFFF;
       --accent-soft: #DCFCE7;
+      --accent-soft-solid: #DCFCE7;
       --accent-border: #86EFAC;
       --amber: #D97706;
       --amber-soft: #FEF3C7;
       --amber-border: #FDE68A;
       --red: #DC2626;
       --red-soft: #FEE2E2;
+      --red-soft-solid: #FFF1F2;
       --red-border: #FCA5A5;
       --cycle-bg: #F1F5F9;
       --shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
@@ -587,14 +591,13 @@
     }
 
     /* =========================================================================
-       7. 3-MONTH (12-WEEK) MASTER ROTATION TABLE
+       7. 5-MONTH (20-WEEK) MASTER ROTATION TABLE WITH STICKY FIRST COLUMN
        ========================================================================= */
     .table-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
-      overflow-x: auto;
       box-shadow: var(--shadow);
     }
     .table-header {
@@ -602,13 +605,47 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
     }
+    .table-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .table-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: inherit; }
+    .btn-toggle-past {
+      padding: 5px 10px;
+      font-size: 11px;
+      background: var(--card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-toggle-past:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; text-align: inherit; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: start; }
-    th { color: var(--muted); font-weight: 700; font-size: 12px; }
+    th { color: var(--muted); font-weight: 700; font-size: 12px; background: var(--card); }
+
+    /* Sticky First Column for Mobile Readability */
+    thead th:first-child,
+    tbody tr:not(.cycle-row) td:first-child {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      background: var(--card);
+      border-inline-end: 1px solid var(--border-subtle);
+    }
+    thead th:first-child { z-index: 3; }
+
     tr.cycle-row td {
       background: var(--cycle-bg);
       color: var(--accent);
@@ -618,9 +655,12 @@
       letter-spacing: 0.05em;
       padding: 8px;
     }
-    tr.active-row { background: var(--accent-soft); font-weight: 700; }
-    tr.completed-row { opacity: 0.75; }
-    tr.missed-row { background: rgba(255, 51, 85, 0.06); }
+    tr.active-row td { background: var(--accent-soft); font-weight: 700; }
+    tr.active-row td:first-child { background: var(--accent-soft-solid); }
+    tr.completed-row { opacity: 0.72; }
+    tr.missed-row td { background: rgba(255, 51, 85, 0.06); }
+    tr.missed-row td:first-child { background: var(--red-soft-solid); }
+
     td.highlight-col, th.highlight-col {
       background: rgba(204, 255, 0, 0.06);
       font-weight: 800;
@@ -751,7 +791,7 @@
       <div class="identity-pills" id="identity-pills"></div>
     </section>
 
-    <!-- GLOBAL MISSED DUTY ALERT BANNER (Shows automatically if someone skipped a past week!) -->
+    <!-- GLOBAL MISSED DUTY ALERT BANNER -->
     <section class="debt-banner" id="debt-banner">
       <div class="debt-header" id="debt-header-title">🚨 UNFINISHED PAST DUTY RECORDED!</div>
       <div class="debt-sub" id="debt-header-sub">The new week has started, but the following roommates did NOT complete their previous turn:</div>
@@ -762,11 +802,11 @@
     <section class="calendar-box">
       <div class="cal-top">
         <div>
-          <div class="week-badge" id="week-badge">WEEK 3 OF 12 (CYCLE 1)</div>
-          <div class="date-range" id="week-dates">Sun, Nov 1 – Sat, Nov 7, 2026</div>
+          <div class="week-badge" id="week-badge">WEEK 1 OF 20 (CYCLE 1)</div>
+          <div class="date-range" id="week-dates">--</div>
         </div>
         <div class="countdown-box">
-          <div class="countdown-label" id="next-rotate-label">Next Sunday (W4 — Nov 8) Auto-Switch:</div>
+          <div class="countdown-label" id="next-rotate-label">Next Sunday Auto-Switch:</div>
           <div class="countdown-val" id="countdown-text">--</div>
         </div>
       </div>
@@ -794,25 +834,33 @@
     <!-- 4 ROOMMATE CARDS -->
     <section class="cards-grid" id="cards-grid"></section>
 
-    <!-- 3-MONTH (12-WEEK) MASTER ROTATION TABLE WITH VERIFICATION -->
+    <!-- 5-MONTH (20-WEEK) MASTER ROTATION TABLE WITH VERIFICATION -->
     <section class="table-box">
       <div class="table-header">
-        <div class="table-title" id="table-title">3-Month (12-Week) Automatic Rotation Schedule</div>
-        <div style="font-size: 11px; color: var(--muted);" id="table-hint">Automatically switches every Sunday at 12:00 AM</div>
+        <div>
+          <div class="table-title" id="table-title">5-Month (20-Week) Automatic Rotation Schedule</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 2px;" id="table-hint">Automatically switches every Sunday at 12:00 AM</div>
+        </div>
+        <div class="table-header-right">
+          <button type="button" class="btn-toggle-past" id="toggle-past-btn">Hide Completed Past Weeks</button>
+        </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th id="th-week">Week & Sunday Date</th>
-            <th id="th-Saif">Saif</th>
-            <th id="th-Wesdom">Wesdom</th>
-            <th id="th-Mohammed">Mohammed</th>
-            <th id="th-Saber">Saber</th>
-            <th id="th-verif">Verification</th>
-          </tr>
-        </thead>
-        <tbody id="schedule-tbody"></tbody>
-      </table>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-week">Week & Sunday Date</th>
+              <th id="th-Saif">Saif</th>
+              <th id="th-Wesdom">Wesdom</th>
+              <th id="th-Mohammed">Mohammed</th>
+              <th id="th-Saber">Saber</th>
+              <th id="th-verif">Verification</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
 
       <div class="equity-box" id="equity-box"></div>
     </section>
@@ -825,8 +873,8 @@
         <button class="test-btn" type="button" data-mode="MON" id="sim-MON"></button>
         <button class="test-btn" type="button" data-mode="TUE" id="sim-TUE"></button>
         <button class="test-btn" type="button" data-mode="WED" id="sim-WED"></button>
-        <button class="test-btn" type="button" data-mode="W4" id="sim-W4"></button>
-        <button class="test-btn" type="button" data-mode="W5" id="sim-W5"></button>
+        <button class="test-btn" type="button" data-mode="NEXT1" id="sim-NEXT1"></button>
+        <button class="test-btn" type="button" data-mode="NEXT2" id="sim-NEXT2"></button>
       </div>
     </section>
 
@@ -863,13 +911,14 @@
     };
 
     let db = null;
-    let isCloudOnline = false;
+    let cloudState = 'syncing'; // 'syncing' | 'connected' | 'offline'
 
     try {
       firebase.initializeApp(firebaseConfig);
       db = firebase.database();
     } catch (e) {
       console.warn("Firebase init note:", e);
+      cloudState = 'offline';
     }
 
     // =========================================================================
@@ -893,13 +942,14 @@
     }
 
     // =========================================================================
-    // 3. 12-WEEK (3-MONTH) ROTATION DATA & ANCHOR MATH
+    // 3. 20-WEEK (5-MONTH) ROTATION DATA & ANCHOR MATH
     // =========================================================================
+    const TOTAL_WEEKS = 20; // 5 Cycles (Months 1 to 5)
     const ROTATION = [
-      { Saif: 'Bath',    Wesdom: 'Floor',   Mohammed: 'Off',     Saber: 'Kitchen' }, // W1, W5, W9
-      { Saif: 'Off',     Wesdom: 'Kitchen', Mohammed: 'Bath',    Saber: 'Floor'   }, // W2, W6, W10
-      { Saif: 'Kitchen', Wesdom: 'Off',     Mohammed: 'Floor',   Saber: 'Bath'    }, // W3, W7, W11
-      { Saif: 'Floor',   Wesdom: 'Bath',    Mohammed: 'Kitchen', Saber: 'Off'     }  // W4, W8, W12
+      { Saif: 'Bath',    Wesdom: 'Floor',   Mohammed: 'Off',     Saber: 'Kitchen' }, // W1, W5, W9, W13, W17
+      { Saif: 'Off',     Wesdom: 'Kitchen', Mohammed: 'Bath',    Saber: 'Floor'   }, // W2, W6, W10, W14, W18
+      { Saif: 'Kitchen', Wesdom: 'Off',     Mohammed: 'Floor',   Saber: 'Bath'    }, // W3, W7, W11, W15, W19
+      { Saif: 'Floor',   Wesdom: 'Bath',    Mohammed: 'Kitchen', Saber: 'Off'     }  // W4, W8, W12, W16, W20
     ];
     const ROOMMATES = ['Saif', 'Wesdom', 'Mohammed', 'Saber'];
 
@@ -937,11 +987,13 @@
       lang: 'en',
       theme: 'light',
       me: 'ALL',
+      hidePast: false,
       records: DEFAULT_RECORDS
     });
 
     state.records = Object.assign({}, DEFAULT_RECORDS, state.records || {});
     if (!state.me) state.me = 'ALL';
+    if (typeof state.hidePast !== 'boolean') state.hidePast = false;
 
     // =========================================================================
     // 4. REALTIME DATABASE LIVE SYNC LISTENER
@@ -949,11 +1001,10 @@
     if (db) {
       const recordsRef = db.ref('records');
       
-      // Listen for remote updates from other roommates in real time
       recordsRef.on('value', (snapshot) => {
         const remoteData = snapshot.val();
-        isCloudOnline = true;
-        updateCloudStatusBadge('connected');
+        cloudState = 'connected';
+        updateCloudStatusBadge(cloudState);
         
         if (remoteData && typeof remoteData === 'object') {
           const merged = Object.assign({}, DEFAULT_RECORDS);
@@ -964,24 +1015,17 @@
           safeSet(STORAGE_KEY, state);
           render();
         } else {
-          // First time initialization in Firebase: seed W1 & W2
           recordsRef.set(DEFAULT_RECORDS);
         }
       }, (error) => {
         console.warn("Firebase sync error:", error);
-        isCloudOnline = false;
-        updateCloudStatusBadge('offline');
+        cloudState = 'offline';
+        updateCloudStatusBadge(cloudState);
       });
 
-      // Monitor network connection status
       db.ref('.info/connected').on('value', (snap) => {
-        if (snap.val() === true) {
-          isCloudOnline = true;
-          updateCloudStatusBadge('connected');
-        } else {
-          isCloudOnline = false;
-          updateCloudStatusBadge('offline');
-        }
+        cloudState = snap.val() === true ? 'connected' : 'offline';
+        updateCloudStatusBadge(cloudState);
       });
     }
 
@@ -1001,7 +1045,7 @@
       }
     }
 
-    let testMode = 'LIVE'; // 'LIVE' | 'MON' | 'TUE' | 'WED' | 'W4' | 'W5'
+    let testMode = 'LIVE'; // 'LIVE' | 'MON' | 'TUE' | 'WED' | 'NEXT1' | 'NEXT2'
 
     // =========================================================================
     // 5. BILINGUAL DICTIONARY (EN & AR)
@@ -1026,31 +1070,32 @@
         debtNameBadge: '⚠️ MISSED LAST WEEK',
         settleBtn: '✓ Mark Settled',
         restRevokedNote: '🚨 Rest Week Paused — Must settle missed duty from last week!',
+        chillWeekNote: '😎 100% Chill Week — Zero Labor Obligations',
         progressTitle: 'Weekly Chore Progress',
         nextRotateLabel: (nextW, nextDate) => `Next Sunday (W${nextW} — ${nextDate}) Auto-Switch:`,
-        tableTitle: '3-Month (12-Week) Automatic Rotation Schedule',
+        tableTitle: '5-Month (20-Week) Automatic Rotation Schedule',
         tableHint: 'Automatically switches every Sunday at 12:00 AM',
+        hidePastBtn: '👁️ Hide Completed Past Weeks',
+        showPastBtn: '👁️ Show All 20 Weeks',
         thWeek: 'Week & Sunday Date',
         thVerif: 'Verification',
-        cycle1Header: 'Cycle 1 — Month 1 (Weeks 1 to 4)',
-        cycle2Header: 'Cycle 2 — Month 2 (Weeks 5 to 8)',
-        cycle3Header: 'Cycle 3 — Month 3 (Weeks 9 to 12)',
+        cycleHeader: (c) => `Cycle ${c} — Month ${c} (Weeks ${(c - 1) * 4 + 1} to ${c * 4})`,
         verifCompleted: '✓ Completed',
         verifPending: '[   ] Done',
         verifMissedPrefix: '✗ Missed: ',
         activeBadge: 'ACTIVE NOW',
         nextBadge: 'NEXT WEEK',
-        equityHTML: '<strong>Workload Equity Guarantee:</strong> Over these 12 weeks, every resident completes exactly 3 Bathroom decontaminations, 3 Kitchen duties, 3 Floor cleanings, and enjoys exactly 3 full OFF-DUTY rest weeks with zero labor obligations.',
-        simLabel: '🧪 Test how the calendar changes (Leave someone unchecked in W3, then click Next Sun W4 to see the red Missed Duty flag!):',
+        equityHTML: '<strong>Workload Equity Guarantee:</strong> Over these 20 weeks (5 months), every resident completes exactly 5 Bathroom decontaminations, 5 Kitchen duties, 5 Floor cleanings, and enjoys exactly 5 full OFF-DUTY rest weeks with zero labor obligations.',
+        simLabel: '🧪 Test how the calendar changes across days & upcoming Sundays:',
         simBtns: {
-          LIVE: '📡 Today (Sun 1/11 — W3)',
+          LIVE: '📡 Today (Live)',
           MON: 'Mon (Grace 1)',
           TUE: 'Tue (Grace 2)',
           WED: 'Wed–Sat (Late)',
-          W4: '⏭️ Next Sun (8/11 — W4)',
-          W5: '⏭️ Sun 15/11 (W5)'
+          NEXT1: '⏭️ Next Sunday (+1W)',
+          NEXT2: '⏭️ +2 Weeks'
         },
-        weekBadge: (w, c) => `WEEK ${w} OF 12 (CYCLE ${c} — MONTH ${c})`,
+        weekBadge: (w, c) => `WEEK ${w} OF ${TOTAL_WEEKS} (CYCLE ${c} — MONTH ${c})`,
         doneCounter: (d, pct) => `${d} / 3 Completed (${pct}%)`,
         dayTags: { sun: 'CLEAN', grace: 'GRACE', rest: '—' },
         dayMessages: {
@@ -1062,6 +1107,9 @@
         },
         depWait: (kPerson) => `🛡️ Tip: Wait until ${kPerson} finishes Kitchen so grease/crumbs don't dirty your mopped floor.`,
         depReady: (kPerson) => `✨ Kitchen is clean (${kPerson}) — Floor is clear for mopping!`,
+        waMissedHeader: '🚨 *UNFINISHED PAST DUTIES (OWED):*',
+        waMissedLine: (m) => `⚠️ *${m.person}* missed *${m.roleName}* in W${m.weekNum} (${m.dateStr})`,
+        waLinkLabel: '🔗 *Live Cleaning Dashboard:*',
         tasks: {
           Bath: {
             name: 'Bathroom',
@@ -1128,31 +1176,32 @@
         debtNameBadge: '⚠️ لم ينظف الأسبوع الماضي',
         settleBtn: '✓ تم القضاء والتنفيذ',
         restRevokedNote: '🚨 أسبوع الراحة موقوف — عليك إنهاء مهمتك المتأخرة من الأسبوع الماضي أولاً!',
+        chillWeekNote: '😎 أسبوع راحة 100% — بدون أي مهام تنظيف',
         progressTitle: 'نسبة إنجاز مهام الأسبوع',
         nextRotateLabel: (nextW, nextDate) => `التبديل التلقائي القادم (الأسبوع ${nextW} — ${nextDate}):`,
-        tableTitle: 'جدول المناوبة التلقائي لمدة 3 أشهر (12 أسبوعاً)',
+        tableTitle: 'جدول المناوبة التلقائي لمدة 5 أشهر (20 أسبوعاً)',
         tableHint: 'يتغير الجدول تلقائياً كل يوم أحد الساعة 12:00 صباحاً',
+        hidePastBtn: '👁️ إخفاء الأسابيع المكتملة السابقة',
+        showPastBtn: '👁️ إظهار كامل الـ 20 أسبوعاً',
         thWeek: 'الأسبوع وتاريخ الأحد',
         thVerif: 'حالة الإنجاز',
-        cycle1Header: 'الدورة 1 — الشهر الأول (الأسابيع 1 إلى 4)',
-        cycle2Header: 'الدورة 2 — الشهر الثاني (الأسابيع 5 إلى 8)',
-        cycle3Header: 'الدورة 3 — الشهر الثالث (الأسابيع 9 إلى 12)',
+        cycleHeader: (c) => `الدورة ${c} — الشهر ${c} (الأسابيع ${(c - 1) * 4 + 1} إلى ${c * 4})`,
         verifCompleted: '✓ مكتمل',
         verifPending: '[   ] تم',
         verifMissedPrefix: '✗ لم ينفذ: ',
         activeBadge: 'الحالي الآن',
         nextBadge: 'الأسبوع القادم',
-        equityHTML: '<strong>ضمان عدالة توزيع المهام:</strong> خلال هذه الـ 12 أسبوعاً، ينجز كل شخص بالضبط 3 مرات حمام، و3 مرات مطبخ، و3 مرات أرضية، ويحصل على 3 أسابيع راحة كاملة (OFF-DUTY) بدون أي مهام.',
-        simLabel: '🧪 جرب النظام (اترك شخصاً بدون علامة صح في الأسبوع 3 ثم اضغط الأحد القادم 8/11 لترى كيف يُسجل التقصير على اسمه باللون الأحمر!):',
+        equityHTML: '<strong>ضمان عدالة توزيع المهام:</strong> خلال هذه الـ 20 أسبوعاً (5 أشهر)، ينجز كل شخص بالضبط 5 مرات حمام، و5 مرات مطبخ، و5 مرات أرضية، ويحصل على 5 أسابيع راحة كاملة (OFF-DUTY) بدون أي مهام.',
+        simLabel: '🧪 جرب كيف يتغير الجدول عبر أيام الأسبوع والأسابيع القادمة:',
         simBtns: {
-          LIVE: '📡 اليوم (الأحد 1/11 — أسبوع 3)',
+          LIVE: '📡 اليوم (مباشر)',
           MON: 'الإثنين (مهلة 1)',
           TUE: 'الثلاثاء (مهلة 2)',
           WED: 'الأربعاء–السبت (متأخر)',
-          W4: '⏭️ الأحد القادم (8/11 — أسبوع 4)',
-          W5: '⏭️ الأحد 15/11 (أسبوع 5)'
+          NEXT1: '⏭️ الأحد القادم (+1 أسبوع)',
+          NEXT2: '⏭️ بعد أسبوعين (+2)'
         },
-        weekBadge: (w, c) => `الأسبوع ${w} من 12 (الدورة ${c} — الشهر ${c})`,
+        weekBadge: (w, c) => `الأسبوع ${w} من ${TOTAL_WEEKS} (الدورة ${c} — الشهر ${c})`,
         doneCounter: (d, pct) => `${d} / 3 مكتمل (${pct}%)`,
         dayTags: { sun: 'تنظيف', grace: 'مهلة', rest: '—' },
         dayMessages: {
@@ -1164,6 +1213,9 @@
         },
         depWait: (kPerson) => `🛡️ نصيحة: انتظر حتى ينتهي ${kPerson} من المطبخ لكي لا تتسخ الأرضية بعد مسحها.`,
         depReady: (kPerson) => `✨ المطبخ نظيف (${kPerson}) — يمكنك مسح الأرضية الآن بسلام!`,
+        waMissedHeader: '🚨 *مهام سابقة غير منجزة (متأخرات):*',
+        waMissedLine: (m) => `⚠️ *${m.person}* لم ينفذ *${m.roleName}* في أسبوع ${m.weekNum} (${m.dateStr})`,
+        waLinkLabel: '🔗 *رابط جدول النظافة المباشر:*',
         tasks: {
           Bath: {
             name: 'Bathroom (الحمام)',
@@ -1219,11 +1271,17 @@
     function getEffectiveNow() {
       const now = new Date();
       if (testMode === 'LIVE') return now;
-      if (testMode === 'MON') return addDaysLocal(15, 14); // Mon Nov 2
-      if (testMode === 'TUE') return addDaysLocal(16, 14); // Tue Nov 3
-      if (testMode === 'WED') return addDaysLocal(17, 14); // Wed Nov 4
-      if (testMode === 'W4')  return addDaysLocal(21, 14); // Next Sun Nov 8 (W4)
-      if (testMode === 'W5')  return addDaysLocal(28, 14); // Sun Nov 15 (W5)
+
+      const todayUtcDays = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / MS_PER_DAY);
+      const daysSinceAnchor = Math.max(0, todayUtcDays - ANCHOR_UTC_DAYS);
+      const currentWeeksElapsed = Math.floor(daysSinceAnchor / 7);
+      const currentWeekStartOffset = currentWeeksElapsed * 7;
+
+      if (testMode === 'MON')   return addDaysLocal(currentWeekStartOffset + 1, 14);
+      if (testMode === 'TUE')   return addDaysLocal(currentWeekStartOffset + 2, 14);
+      if (testMode === 'WED')   return addDaysLocal(currentWeekStartOffset + 3, 14);
+      if (testMode === 'NEXT1') return addDaysLocal(currentWeekStartOffset + 7, 14);
+      if (testMode === 'NEXT2') return addDaysLocal(currentWeekStartOffset + 14, 14);
       return now;
     }
 
@@ -1234,7 +1292,7 @@
       const weeksElapsed = Math.floor(daysSinceAnchor / 7);
 
       const rotationIndex = weeksElapsed % 4;
-      const twelveWeekIndex = weeksElapsed % 12;
+      const blockWeekIndex = weeksElapsed % TOTAL_WEEKS;
 
       const weekStartSunday = addDaysLocal(weeksElapsed * 7, 0);
       const weekEndSaturday = addDaysLocal(weeksElapsed * 7 + 6, 0);
@@ -1246,7 +1304,7 @@
         dayOfWeek: now.getDay(),
         weeksElapsed,
         rotationIndex,
-        twelveWeekIndex,
+        blockWeekIndex,
         weekStartSunday,
         weekEndSaturday,
         nextSunday,
@@ -1275,14 +1333,14 @@
 
     function getMissedDuties(currentWeeksElapsed, locale, t) {
       const missedList = [];
-      const startScan = Math.max(0, currentWeeksElapsed - 11);
+      const startScan = Math.max(0, currentWeeksElapsed - (TOTAL_WEEKS - 1));
       for (let w = startScan; w < currentWeeksElapsed; w++) {
         const wSun = addDaysLocal(w * 7, 0);
         const wKey = toDateKey(wSun);
         const rotIdx = w % 4;
         const assign = ROTATION[rotIdx];
         const recs = getWeekRecord(wKey);
-        const wNum = (w % 12) + 1;
+        const wNum = (w % TOTAL_WEEKS) + 1;
         const dateStr = wSun.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 
         ROOMMATES.forEach(person => {
@@ -1322,6 +1380,12 @@
       render();
     }
 
+    function toggleHidePast() {
+      state.hidePast = !state.hidePast;
+      safeSet(STORAGE_KEY, state);
+      render();
+    }
+
     function setIdentity(person) {
       state.me = person;
       safeSet(STORAGE_KEY, state);
@@ -1343,7 +1407,6 @@
       safeSet(STORAGE_KEY, state);
       render();
 
-      // Write to Firebase Cloud
       if (db) {
         db.ref(`records/${cal.weekKey}/${person}`).set({
           done: rec.done,
@@ -1360,7 +1423,6 @@
       safeSet(STORAGE_KEY, state);
       render();
 
-      // Write to Firebase Cloud
       if (db) {
         db.ref(`records/${weekKey}/${person}`).set({
           done: true,
@@ -1379,7 +1441,6 @@
       safeSet(STORAGE_KEY, state);
       render();
 
-      // Write to Firebase Cloud
       if (db) {
         db.ref(`records/${cal.weekKey}/${person}/grace`).set(rec.grace)
           .catch(err => console.warn("Firebase grace error:", err));
@@ -1438,7 +1499,7 @@
       document.documentElement.classList.toggle('light', state.theme === 'light');
 
       document.getElementById('app-title').textContent = t.appTitle;
-      updateCloudStatusBadge(isCloudOnline ? 'connected' : 'syncing');
+      updateCloudStatusBadge(cloudState);
 
       document.getElementById('lang-btn').textContent = t.langBtn;
       document.getElementById('theme-btn').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
@@ -1446,6 +1507,7 @@
       document.getElementById('progress-title').textContent = t.progressTitle;
       document.getElementById('table-title').textContent = t.tableTitle;
       document.getElementById('table-hint').textContent = t.tableHint;
+      document.getElementById('toggle-past-btn').textContent = state.hidePast ? t.showPastBtn : t.hidePastBtn;
       document.getElementById('th-week').textContent = t.thWeek;
       document.getElementById('th-verif').textContent = t.thVerif;
       document.getElementById('equity-box').innerHTML = t.equityHTML;
@@ -1493,15 +1555,15 @@
       });
 
       // 3. Active Week Badge & Dates
-      const activeWeekNum = cal.twelveWeekIndex + 1;
-      const activeCycleNum = Math.floor(cal.twelveWeekIndex / 4) + 1;
+      const activeWeekNum = cal.blockWeekIndex + 1;
+      const activeCycleNum = Math.floor(cal.blockWeekIndex / 4) + 1;
       document.getElementById('week-badge').textContent = t.weekBadge(activeWeekNum, activeCycleNum);
 
       const startStr = cal.weekStartSunday.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
       const endStr = cal.weekEndSaturday.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
       document.getElementById('week-dates').textContent = `${startStr} – ${endStr}`;
 
-      const nextWeekNum = ((cal.twelveWeekIndex + 1) % 12) + 1;
+      const nextWeekNum = ((cal.blockWeekIndex + 1) % TOTAL_WEEKS) + 1;
       const nextSunStr = cal.nextSunday.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
       document.getElementById('next-rotate-label').textContent = t.nextRotateLabel(nextWeekNum, nextSunStr);
 
@@ -1671,7 +1733,7 @@
             </div>
           ` : `
             <div style="padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:${hasDebt ? 'var(--red)' : 'var(--muted)'}; text-align:center; font-weight:700;">
-              ${hasDebt ? t.restRevokedNote : '😎 100% Chill Week — Zero Labor Obligations'}
+              ${hasDebt ? t.restRevokedNote : t.chillWeekNote}
             </div>
           `}
         `;
@@ -1711,80 +1773,90 @@
         if (th) th.className = (state.me === p) ? 'highlight-col' : '';
       });
 
-      // 6. Render 3-Month (12-Week) Table
+      // 6. Render 5-Month (20-Week) Table
       const tbody = document.getElementById('schedule-tbody');
       tbody.innerHTML = '';
-      const twelveWeekBlockStart = Math.floor(cal.weeksElapsed / 12) * 12;
-      const nextTwelveIdx = (cal.twelveWeekIndex + 1) % 12;
+      const blockStart = Math.floor(cal.weeksElapsed / TOTAL_WEEKS) * TOTAL_WEEKS;
 
-      for (let idx = 0; idx < 12; idx++) {
-        if (idx === 0 || idx === 4 || idx === 8) {
+      for (let cycle = 0; cycle < TOTAL_WEEKS / 4; cycle++) {
+        const cycleRows = [];
+
+        for (let offset = 0; offset < 4; offset++) {
+          const idx = cycle * 4 + offset;
+          const absWeek = blockStart + idx;
+          const rotIdx = idx % 4;
+          const row = ROTATION[rotIdx];
+          const rowSunday = addDaysLocal(absWeek * 7, 0);
+          const rowKey = toDateKey(rowSunday);
+          const rowRecs = getWeekRecord(rowKey);
+          const sunDateStr = rowSunday.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
+
+          const isPast = absWeek < cal.weeksElapsed;
+          const isCurrent = absWeek === cal.weeksElapsed;
+          const isNext = absWeek === cal.weeksElapsed + 1;
+
+          const missedNames = ROOMMATES.filter(p => row[p] !== 'Off' && (!rowRecs[p] || !rowRecs[p].done));
+          const isAllDone = missedNames.length === 0;
+
+          // If "Hide Completed Past Weeks" is active, skip past weeks that are fully completed
+          if (state.hidePast && isPast && isAllDone) {
+            continue;
+          }
+
+          const tr = document.createElement('tr');
+          if (isCurrent) tr.className = 'active-row';
+          else if (isPast && isAllDone) tr.className = 'completed-row';
+          else if (isPast && !isAllDone) tr.className = 'missed-row';
+
+          const cell = (person) => {
+            const rKey = row[person];
+            const label = t.tasks[rKey].short;
+            const colClass = state.me === person ? 'highlight-col' : '';
+            const personMissedThisPastWeek = isPast && rKey !== 'Off' && (!rowRecs[person] || !rowRecs[person].done);
+
+            let inner = label;
+            if (rKey === 'Off') {
+              inner = `<span class="off-pill">${label}</span>`;
+            } else if (personMissedThisPastWeek) {
+              inner = `<span class="cell-missed">✗ ${label}</span>`;
+            }
+            return `<td class="${colClass}">${inner}</td>`;
+          };
+
+          let tagHTML = '';
+          if (isCurrent) tagHTML = `<span class="active-tag">${t.activeBadge}</span>`;
+          else if (isNext) tagHTML = `<span class="next-tag">${t.nextBadge}</span>`;
+
+          let verifHTML = '';
+          if (isAllDone) {
+            verifHTML = `<span class="verif-done">${t.verifCompleted}</span>`;
+          } else if (isPast) {
+            verifHTML = `<span class="verif-missed">${t.verifMissedPrefix}${missedNames.join(', ')}</span>`;
+          } else {
+            verifHTML = `<span class="verif-pending">${t.verifPending}</span>`;
+          }
+
+          const weekPrefix = state.lang === 'ar' ? `أسبوع ${idx + 1}` : `W${idx + 1}`;
+
+          tr.innerHTML = `
+            <td>${weekPrefix} — ${sunDateStr} ${tagHTML}</td>
+            ${cell('Saif')}
+            ${cell('Wesdom')}
+            ${cell('Mohammed')}
+            ${cell('Saber')}
+            <td>${verifHTML}</td>
+          `;
+          cycleRows.push(tr);
+        }
+
+        // Only render the cycle header if it has at least one visible row
+        if (cycleRows.length > 0) {
           const headerTr = document.createElement('tr');
           headerTr.className = 'cycle-row';
-          const headerText = idx === 0 ? t.cycle1Header : (idx === 4 ? t.cycle2Header : t.cycle3Header);
-          headerTr.innerHTML = `<td colspan="6">${headerText}</td>`;
+          headerTr.innerHTML = `<td colspan="6">${t.cycleHeader(cycle + 1)}</td>`;
           tbody.appendChild(headerTr);
+          cycleRows.forEach(tr => tbody.appendChild(tr));
         }
-
-        const absWeek = twelveWeekBlockStart + idx;
-        const rotIdx = idx % 4;
-        const row = ROTATION[rotIdx];
-        const rowSunday = addDaysLocal(absWeek * 7, 0);
-        const rowKey = toDateKey(rowSunday);
-        const rowRecs = getWeekRecord(rowKey);
-        const sunDateStr = rowSunday.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
-
-        const isPast = absWeek < cal.weeksElapsed;
-        const isCurrent = idx === cal.twelveWeekIndex;
-        const isNext = idx === nextTwelveIdx;
-
-        const missedNames = ROOMMATES.filter(p => row[p] !== 'Off' && (!rowRecs[p] || !rowRecs[p].done));
-        const isAllDone = missedNames.length === 0;
-
-        const tr = document.createElement('tr');
-        if (isCurrent) tr.className = 'active-row';
-        else if (isPast && isAllDone) tr.className = 'completed-row';
-        else if (isPast && !isAllDone) tr.className = 'missed-row';
-
-        const cell = (person) => {
-          const rKey = row[person];
-          const label = t.tasks[rKey].short;
-          const colClass = state.me === person ? 'highlight-col' : '';
-          const personMissedThisPastWeek = isPast && rKey !== 'Off' && (!rowRecs[person] || !rowRecs[person].done);
-
-          let inner = label;
-          if (rKey === 'Off') {
-            inner = `<span class="off-pill">${label}</span>`;
-          } else if (personMissedThisPastWeek) {
-            inner = `<span class="cell-missed">✗ ${label}</span>`;
-          }
-          return `<td class="${colClass}">${inner}</td>`;
-        };
-
-        let tagHTML = '';
-        if (isCurrent) tagHTML = `<span class="active-tag">${t.activeBadge}</span>`;
-        else if (isNext) tagHTML = `<span class="next-tag">${t.nextBadge}</span>`;
-
-        let verifHTML = '';
-        if (isAllDone) {
-          verifHTML = `<span class="verif-done">${t.verifCompleted}</span>`;
-        } else if (isPast) {
-          verifHTML = `<span class="verif-missed">${t.verifMissedPrefix}${missedNames.join(', ')}</span>`;
-        } else {
-          verifHTML = `<span class="verif-pending">${t.verifPending}</span>`;
-        }
-
-        const weekPrefix = state.lang === 'ar' ? `أسبوع ${idx + 1}` : `W${idx + 1}`;
-
-        tr.innerHTML = `
-          <td>${weekPrefix} — ${sunDateStr} ${tagHTML}</td>
-          ${cell('Saif')}
-          ${cell('Wesdom')}
-          ${cell('Mohammed')}
-          ${cell('Saber')}
-          <td>${verifHTML}</td>
-        `;
-        tbody.appendChild(tr);
       }
 
       // Simulator buttons
@@ -1805,8 +1877,8 @@
       const cal = getCalendarData();
       const row = ROTATION[cal.rotationIndex];
       const recs = getWeekRecord(cal.weekKey);
-      const activeWeekNum = cal.twelveWeekIndex + 1;
-      const activeCycleNum = Math.floor(cal.twelveWeekIndex / 4) + 1;
+      const activeWeekNum = cal.blockWeekIndex + 1;
+      const activeCycleNum = Math.floor(cal.blockWeekIndex / 4) + 1;
 
       const lines = [`🧼 *${t.appTitle} — ${t.weekBadge(activeWeekNum, activeCycleNum)}*`];
       ROOMMATES.forEach(p => {
@@ -1824,14 +1896,14 @@
 
       const missed = getMissedDuties(cal.weeksElapsed, t.locale, t);
       if (missed.length > 0) {
-        lines.push('', `🚨 *UNFINISHED PAST DUTIES (OWED):*`);
+        lines.push('', t.waMissedHeader);
         missed.forEach(m => {
-          lines.push(`⚠️ *${m.person}* missed *${m.roleName}* in W${m.weekNum} (${m.dateStr})`);
+          lines.push(t.waMissedLine(m));
         });
       }
 
       const siteUrl = window.location.origin + window.location.pathname;
-      lines.push('', `🔗 *Live Cleaning Dashboard:*`, siteUrl);
+      lines.push('', t.waLinkLabel, siteUrl);
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     }
 
@@ -1850,6 +1922,7 @@
     // =========================================================================
     document.getElementById('theme-btn').addEventListener('click', toggleTheme);
     document.getElementById('lang-btn').addEventListener('click', toggleLang);
+    document.getElementById('toggle-past-btn').addEventListener('click', toggleHidePast);
     document.getElementById('wa-btn').addEventListener('click', shareWhatsApp);
     document.getElementById('qr-btn').addEventListener('click', openQRModal);
     document.getElementById('qr-close').addEventListener('click', closeQRModal);
